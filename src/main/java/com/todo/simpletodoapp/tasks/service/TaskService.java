@@ -35,7 +35,7 @@ public class TaskService {
         Task t = taskRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Invalid Task ID"));
 
-        t.setCompleted(t.isCompleted());
+        t.setCompleted(!t.isCompleted());
         taskRepository.save(t);
     }
 }
