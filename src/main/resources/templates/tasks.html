@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>ToDo App | All Tasks</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <h1>Todo Application</h1>
+    <div>
+
+        <form action="/create" method="post">
+            <div>
+                <input type="text" name = "title" placeholder="Add a new Task" required>
+            </div>
+            <div>
+                <button type="submit">Add</button>
+            </div>
+        </form>
+
+        <th:block th:each="task: ${tasks}">
+            <div>
+<!--                <p>Number of tasks: <span th:text="${#lists.size(tasks)}">0</span></p>-->
+                <span th:text="${task.title}">Task Title</span>
+                <span th:text="${task.id}">Task Title</span>
+            </div>
+        </th:block>
+    </div>
+</body>
+</html>
